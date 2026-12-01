@@ -72,6 +72,9 @@ create table if not exists public.customers (
 );
 alter table public.products add column if not exists category_id bigint references public.categories(id) on delete set null;
 alter table public.products add column if not exists supplier_id bigint references public.suppliers(id) on delete set null;
+alter table public.products add column if not exists description text not null default '';
+alter table public.products add column if not exists size text not null default '';
+alter table public.products add column if not exists image_url text;
 alter table public.customers add column if not exists credit_enabled boolean not null default false;
 alter table public.customers add column if not exists credit_notes text;
 alter table public.products add column if not exists cost_price numeric(12,2) not null default 0;
